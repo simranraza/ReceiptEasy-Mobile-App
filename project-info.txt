@@ -1,0 +1,129 @@
+Document Processing Parameters
+
+This is where scanning becomes more than “just a photo”:
+
+Cropping & Edge Detection: users expect to select/correct document boundaries; good libraries can auto-detect rectangular shapes.
+
+Perspective Correction: transform a skewed rectangle into a flat document view.
+
+Image Enhancements:
+
+Grayscale or black & white for receipts.
+
+Sharpening, contrast adjustment, background cleaning.
+
+File Format & Compression:
+
+Save as JPEG for quick previews.
+
+Allow export to PDF for sharing.
+
+Balance file size vs. readability.
+
+OCR Integration: optional, but important if you want to parse text (dates, totals, vendor names).
+
+Metadata: capture timestamp, hash-based ID, maybe GPS if relevant for expenses.
+-----------------------------------------------------------------
+Here are your main options in Flutter for auto document boundary detection:
+
+1) 📦 flutter_document_scanner (community plugin)
+
+What it is: Wrapper around native iOS/Android document scanning frameworks (like Google’s Vision and Apple’s VisionKit).
+
+Pros:
+
+Gives you out-of-the-box edge detection + crop overlay.
+
+Cross-platform, no need to write native code yourself.
+
+Lightweight API.
+
+Cons:
+
+Community maintained, not always up-to-date with latest SDKs.
+
+Limited customization of overlay UI.
+
+Might miss receipts in poor lighting unless you build retry logic.
+
+2) 📦 document_scanner_flutter
+
+What it is: Another plugin providing camera + auto-crop for documents, supports cropping UI.
+
+Pros:
+
+Very quick to integrate, literally one line to launch scanner.
+
+Good enough for receipts and rectangular shapes.
+
+Lets user adjust crop after auto-detect.
+
+Cons:
+
+UI is “all-in-one” — less control over custom camera experience.
+
+Updates sporadic.
+
+Heavier than integrating detection separately (since it includes its own capture flow).
+
+3) 📦 google_mlkit_document_scanner (via ML Kit / Vision)
+
+What it is: Flutter wrapper for Google’s ML Kit Vision APIs.
+
+Pros:
+
+Production-grade from Google (ML Kit is reliable and optimized).
+
+Good document boundary detection under varied conditions.
+
+Will evolve to support OCR later without extra SDK.
+
+Cons:
+
+Slightly heavier setup (need Firebase/ML Kit dependencies).
+
+May increase app size because of ML model bundling.
+
+Requires internet for some advanced features, though basic edge detection is on-device.
+
+4) 📦 opencv (via opencv_4 or flutter_opencv)
+
+What it is: Full computer vision library; you’d implement contour/edge detection manually.
+
+Pros:
+
+Maximum control: you can tune edge detection, thresholds, filters.
+
+Works fully offline.
+
+Extensible beyond docs (shapes, barcodes, etc.).
+
+Cons:
+
+Much steeper learning curve.
+
+You’re writing image processing code (Canny edges, contour finding, quadrilateral approx).
+
+More battery/CPU cost.
+
+Plugin support in Flutter can be buggy since OpenCV is heavy.
+
+5) 📦 Native platform APIs (VisionKit on iOS, CameraX + ML Kit on Android)
+
+What it is: Write platform-specific Swift/Kotlin code and expose via MethodChannels.
+
+Pros:
+
+Best reliability since you’re directly on the native frameworks.
+
+VisionKit on iOS is very good for receipts and docs.
+
+CameraX + ML Kit on Android is flexible.
+
+Cons:
+
+More setup work (you’re building and maintaining 2 native modules).
+
+Less “Flutter-only” code — you’ll be in Swift/Java/Kotlin land.
+
+Overhead to maintain across OS versions.
